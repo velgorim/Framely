@@ -254,3 +254,40 @@ document.addEventListener("keydown", function(event) {
     }
 
 })();
+
+// =====================================
+// 5. OVLÁDÁNÍ HARDWARE PRŮVODCE
+// =====================================
+
+const hardwareCards = document.querySelectorAll(".hardware-card");
+
+hardwareCards.forEach(function (card) {
+
+    card.addEventListener("toggle", function () {
+
+        if (!card.open) return;
+
+        // Zavření ostatních karet
+        hardwareCards.forEach(function (otherCard) {
+
+            if (otherCard !== card) {
+                otherCard.open = false;
+            }
+
+        });
+
+        // Plynulý posun k otevřené kartě
+        requestAnimationFrame(function () {
+
+            card.scrollIntoView({
+                behavior: "smooth",
+                block: card.offsetHeight > window.innerHeight - 100
+                    ? "start"
+                    : "center"
+            });
+
+        });
+
+    });
+
+});
