@@ -1,5 +1,328 @@
-<link rel="stylesheet" href="css/style.css">
-<link rel="stylesheet" href="css/calculator.css">
+<!DOCTYPE html>
+<html lang="cs">
 
-<script src="js/script.js" defer></script>
-<script src="js/calculator.js" defer></script>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+        content="Framely – kalkulačka herního výkonu počítačových sestav.">
+
+    <title>Framely | FPS KALKULAČKA</title>
+
+    <link rel="icon" type="image/png" href="images/iconinvert.png">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/calculator.css">
+
+    <!-- JavaScript -->
+    <script src="js/script.js" defer></script>
+    <script src="js/calculator-data.js" defer></script>
+    <script src="js/calculator.js" defer></script>
+
+</head>
+
+<body>
+
+    <!-- HLAVIČKA -->
+    <header class="site-header">
+
+        <div class="container header-content">
+
+            <a href="index.html" class="brand">
+                <span class="brand-icon">F</span>
+                Framely<span class="brand-dot">.</span>
+            </a>
+
+            <a href="index.html" class="button button-secondary">
+                ← Hlavní stránka
+            </a>
+
+        </div>
+
+    </header>
+
+
+    <main>
+
+        <!-- ÚVOD KALKULAČKY -->
+        <section class="calculator-hero">
+
+            <div class="container">
+
+                <p class="eyebrow">
+                    FPS KALKULAČKA
+                </p>
+
+                <h1>
+                    Jaký výkon zvládne
+                    <span>tvoje sestava?</span>
+                </h1>
+
+                <p class="section-description">
+                    Nakonfiguruj svůj hardware, vyber hru
+                    a zjisti orientační herní výkon na základě
+                    dostupných dat komunitního výzkumu.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- HLAVNÍ ČÁST KALKULAČKY -->
+        <section class="calculator-section">
+
+            <div class="container calculator-grid">
+
+                <!-- KONFIGURACE -->
+                <div class="calculator-panel">
+
+                    <span class="calculator-label">KONFIGURACE</span>
+
+                    <h2>Parametry počítače</h2>
+
+                    <form id="calculator-form">
+
+                        <!-- TYP POČÍTAČE -->
+                        <div class="calculator-field">
+
+                            <label for="device">Typ počítače</label>
+
+                            <select id="device" required>
+                                <option value="desktop">Desktop</option>
+                                <option value="laptop">Notebook</option>
+                            </select>
+
+                        </div>
+
+                        <!-- PROCESOR -->
+                        <div class="calculator-field">
+
+                            <label for="cpu">Procesor (CPU)</label>
+
+                            <input
+                                type="text"
+                                id="cpu"
+                                autocomplete="off"
+                                placeholder="Vyhledej model procesoru"
+                                required>
+
+                            <div class="autocomplete-list" id="cpu-list" hidden></div>
+
+                        </div>
+
+                        <!-- GRAFICKÁ KARTA -->
+                        <div class="calculator-field">
+
+                            <label for="gpu">Grafická karta (GPU)</label>
+
+                            <input
+                                type="text"
+                                id="gpu"
+                                autocomplete="off"
+                                placeholder="Vyhledej grafickou kartu"
+                                required>
+
+                            <div class="autocomplete-list" id="gpu-list" hidden></div>
+
+                        </div>
+
+                        <div class="calculator-field-grid">
+
+                            <!-- RAM -->
+                            <div class="calculator-field">
+
+                                <label for="ram">Operační paměť</label>
+
+                                <select id="ram" required>
+                                    <option value="">Vyber kapacitu</option>
+                                    <option value="8">8 GB</option>
+                                    <option value="16">16 GB</option>
+                                    <option value="24">24 GB</option>
+                                    <option value="32">32 GB</option>
+                                    <option value="48">48 GB</option>
+                                    <option value="64">64 GB</option>
+                                    <option value="96">96 GB</option>
+                                    <option value="128">128 GB</option>
+                                </select>
+
+                            </div>
+
+                            <!-- VRAM -->
+                            <div class="calculator-field">
+
+                                <label for="vram">Grafická paměť</label>
+
+                                <select id="vram" required>
+                                    <option value="">Vyber kapacitu</option>
+                                    <option value="4">4 GB</option>
+                                    <option value="6">6 GB</option>
+                                    <option value="8">8 GB</option>
+                                    <option value="10">10 GB</option>
+                                    <option value="12">12 GB</option>
+                                    <option value="16">16 GB</option>
+                                    <option value="20">20 GB</option>
+                                    <option value="24">24 GB</option>
+                                    <option value="32">32 GB</option>
+                                    <option value="unknown">Nevím / sdílená</option>
+                                </select>
+
+                            </div>
+
+                        </div>
+
+                        <div class="calculator-divider"></div>
+
+                        <span class="calculator-label">HERNÍ NASTAVENÍ</span>
+
+                        <h2>Parametry hry</h2>
+
+                        <!-- VÝBĚR HRY -->
+                        <div class="calculator-field">
+
+                            <label for="game">Testovaná hra</label>
+
+                            <input
+                                type="text"
+                                id="game"
+                                autocomplete="off"
+                                placeholder="Vyhledej hru"
+                                required>
+
+                            <div class="autocomplete-list" id="game-list" hidden></div>
+
+                        </div>
+
+                        <div class="calculator-field-grid">
+
+                            <!-- ROZLIŠENÍ -->
+                            <div class="calculator-field">
+
+                                <label for="resolution">Rozlišení</label>
+
+                                <select id="resolution" required>
+                                    <option value="1080p">
+                                        Full HD – 1080p
+                                    </option>
+                                    <option value="1440p">
+                                        QHD – 1440p
+                                    </option>
+                                    <option value="2160p">
+                                        4K – 2160p
+                                    </option>
+                                </select>
+
+                            </div>
+
+                            <!-- GRAFICKÉ NASTAVENÍ -->
+                            <div class="calculator-field">
+
+                                <label for="quality">Grafické nastavení</label>
+
+                                <select id="quality" required>
+                                    <option value="low">Low</option>
+                                    <option value="medium">Medium</option>
+                                    <option value="high">High</option>
+                                    <option value="ultra">Ultra</option>
+                                </select>
+
+                            </div>
+
+                        </div>
+
+                        <button
+                            class="button button-primary calculator-submit"
+                            type="submit">
+
+                            Ověřit dostupnost výsledků
+
+                        </button>
+
+                    </form>
+
+                </div>
+
+
+                <!-- VÝSLEDKY -->
+                <div class="calculator-panel calculator-results">
+
+                    <span class="calculator-label">
+                        ANALÝZA VÝKONU
+                    </span>
+
+                    <h2>Odhadovaný herní výkon</h2>
+
+                    <div class="calculator-result-grid">
+
+                        <div class="calculator-result">
+
+                            <span>PRŮMĚRNÉ FPS</span>
+
+                            <strong id="average-fps">—</strong>
+
+                            <p>Snímková frekvence</p>
+
+                        </div>
+
+                        <div class="calculator-result">
+
+                            <span>1% LOW FPS</span>
+
+                            <strong id="low-fps">—</strong>
+
+                            <p>Stabilita výkonu</p>
+
+                        </div>
+
+                    </div>
+
+                    <div class="calculator-info">
+
+                        <span class="calculator-label">
+                            STAV ANALÝZY
+                        </span>
+
+                        <p id="calculator-status" role="status">
+                            Zadej parametry počítače a hry.
+                            Výsledky budou vycházet z dat
+                            komunitního výzkumu.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- PATIČKA -->
+    <footer class="site-footer">
+
+        <div class="container footer-content">
+
+            <a href="index.html" class="brand">
+                <span class="brand-icon">F</span>
+                Framely<span class="brand-dot">.</span>
+            </a>
+
+            <p>
+                Maturitní projekt zaměřený na analýzu
+                herního výkonu počítačových sestav.
+            </p>
+
+            <span class="copyright">
+                © <span id="current-year"></span> Framely | Daniel Novák
+            </span>
+
+        </div>
+
+    </footer>
+
+</body>
+</html>
