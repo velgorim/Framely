@@ -5,7 +5,10 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Framely | Hardware průvodce</title>
+    <meta name="description"
+        content="Framely – průvodce počítačovým hardwarem.">
+
+    <title>Framely | HARDWARE PRŮVODCE</title>
 
     <link rel="icon" type="image/png" href="images/iconinvert.png">
     <link rel="stylesheet" href="css/style.css">
@@ -14,6 +17,7 @@
 
 <body>
 
+    <!-- HLAVIČKA -->
     <header class="site-header">
 
         <div class="container header-content">
@@ -24,7 +28,7 @@
             </a>
 
             <a href="index.html" class="button button-secondary">
-                ← Zpět na hlavní stránku
+                ← Hlavní stránka
             </a>
 
         </div>
@@ -33,26 +37,294 @@
 
     <main>
 
-        <section class="section">
+        <!-- ÚVOD PRŮVODCE -->
+        <section class="hardware-hero">
 
             <div class="container">
 
-                <p class="eyebrow">HARDWARE PRŮVODCE</p>
+                <p class="eyebrow">
+                    HARDWARE PRŮVODCE
+                </p>
 
-                <h1 class="section-title">
-                    Poznej svůj hardware.
+                <h1>
+                    Poznej svůj <span>hardware.</span>
                 </h1>
 
                 <p class="section-description">
-                    Zjisti, jaké komponenty obsahuje tvůj počítač
-                    a jakým způsobem můžeš ověřit jejich parametry.
+                    Zjisti parametry svého počítače.
+                    Vyber jednotlivé komponenty a postupuj
+                    podle jednoduchých návodů.
                 </p>
 
             </div>
 
         </section>
 
+
+        <!-- PŘEHLED KOMPONENT -->
+        <section class="hardware-section">
+
+            <div class="container hardware-grid">
+
+
+                <!-- PROCESOR -->
+                <details class="hardware-card">
+
+                    <summary>
+
+                        <div class="hardware-icon">CPU</div>
+
+                        <span class="hardware-label">
+                            PROCESOR
+                        </span>
+
+                        <h2>Procesor</h2>
+
+                        <p>Model, počet jader a frekvence.</p>
+
+                        <span class="hardware-link">
+                            Jak zjistit parametry
+                        </span>
+
+                    </summary>
+
+                    <div class="hardware-guide">
+
+                        <h3>Postup ve Windows</h3>
+
+                        <ol>
+                            <li>Otevři Správce úloh nebo stiskni Ctrl + Shift + Esc.</li>
+                            <li>Přejdi do záložky Výkon.</li>
+                            <li>Vyber Procesor.</li>
+                            <li>Zkontroluj název procesoru,
+                                počet jader a logických procesorů.</li>
+                        </ol>
+
+                    </div>
+
+                </details>
+
+
+                <!-- GRAFICKÁ KARTA -->
+                <details class="hardware-card">
+
+                    <summary>
+
+                        <div class="hardware-icon">GPU</div>
+
+                        <span class="hardware-label">
+                            GRAFICKÁ KARTA
+                        </span>
+
+                        <h2>Grafická karta</h2>
+
+                        <p>Model a parametry grafické karty.</p>
+
+                        <span class="hardware-link">
+                            Jak zjistit parametry
+                        </span>
+
+                    </summary>
+
+                    <div class="hardware-guide">
+
+                        <h3>Postup ve Windows</h3>
+
+                        <ol>
+                            <li>Otevři Správce úloh nebo stiskni Ctrl + Shift + Esc.</li>
+                            <li>Přejdi do záložky Výkon.</li>
+                            <li>Vyber GPU.</li>
+                            <li>Přečti název grafické karty.</li>
+                        </ol>
+
+                        <p>
+                            Pokud máš více grafických karet,
+                            zkontroluj všechny položky GPU.
+                        </p>
+
+                    </div>
+
+                </details>
+
+
+                <!-- OPERAČNÍ PAMĚŤ -->
+                <details class="hardware-card">
+
+                    <summary>
+
+                        <div class="hardware-icon">RAM</div>
+
+                        <span class="hardware-label">
+                            OPERAČNÍ PAMĚŤ
+                        </span>
+
+                        <h2>Operační paměť</h2>
+
+                        <p>Kapacita, typ a rychlost paměti.</p>
+
+                        <span class="hardware-link">
+                            Jak zjistit parametry
+                        </span>
+
+                    </summary>
+
+                    <div class="hardware-guide">
+
+                        <h3>Postup ve Windows</h3>
+
+                        <ol>
+                            <li>Otevři Správce úloh nebo stiskni Ctrl + Shift + Esc.</li>
+                            <li>Přejdi do záložky Výkon.</li>
+                            <li>Klikni na Paměť.</li>
+                            <li>Zkontroluj kapacitu, rychlost
+                                a počet použitých slotů.</li>
+                        </ol>
+
+                    </div>
+
+                </details>
+
+
+                <!-- ÚLOŽIŠTĚ -->
+                <details class="hardware-card">
+
+                    <summary>
+
+                        <div class="hardware-icon">SSD</div>
+
+                        <span class="hardware-label">
+                            SSD / HDD
+                        </span>
+
+                        <h2>Úložiště</h2>
+
+                        <p>Typ disku a jeho kapacita.</p>
+
+                        <span class="hardware-link">
+                            Jak zjistit parametry
+                        </span>
+
+                    </summary>
+
+                    <div class="hardware-guide">
+
+                        <h3>Postup ve Windows</h3>
+
+                        <ol>
+                            <li>Otevři Správce úloh nebo stiskni Ctrl + Shift + Esc.</li>
+                            <li>Přejdi do záložky Výkon.</li>
+                            <li>Vyber příslušný disk.</li>
+                            <li>Zkontroluj jeho typ a kapacitu.</li>
+                        </ol>
+
+                    </div>
+
+                </details>
+
+
+                <!-- GRAFICKÁ PAMĚŤ -->
+                <details class="hardware-card">
+
+                    <summary>
+
+                        <div class="hardware-icon">VRAM</div>
+
+                        <span class="hardware-label">
+                            GRAFICKÁ PAMĚŤ
+                        </span>
+
+                        <h2>Grafická paměť</h2>
+
+                        <p>Kapacita vyhrazené paměti GPU.</p>
+
+                        <span class="hardware-link">
+                            Jak zjistit parametry
+                        </span>
+
+                    </summary>
+
+                    <div class="hardware-guide">
+
+                        <h3>Postup ve Windows</h3>
+
+                        <ol>
+                            <li>Otevři Správce úloh nebo stiskni Ctrl + Shift + Esc.</li>
+                            <li>Přejdi do záložky Výkon.</li>
+                            <li>Klikni na příslušnou grafickou kartu.</li>
+                            <li>Najdi údaj Vyhrazená paměť GPU.</li>
+                        </ol>
+
+                    </div>
+
+                </details>
+
+
+                <!-- MONITOR -->
+                <details class="hardware-card">
+
+                    <summary>
+
+                        <div class="hardware-icon">Hz</div>
+
+                        <span class="hardware-label">
+                            DISPLAY
+                        </span>
+
+                        <h2>Monitor</h2>
+
+                        <p>Rozlišení a obnovovací frekvence.</p>
+
+                        <span class="hardware-link">
+                            Jak zjistit parametry
+                        </span>
+
+                    </summary>
+
+                    <div class="hardware-guide">
+
+                        <h3>Postup ve Windows</h3>
+
+                        <ol>
+                            <li>Otevři Nastavení Windows.</li>
+                            <li>Vyber Systém a následně Obrazovka.</li>
+                            <li>Zkontroluj rozlišení obrazovky.</li>
+                            <li>Otevři upřesňující nastavení obrazovky
+                                a zjisti obnovovací frekvenci.</li>
+                        </ol>
+
+                    </div>
+
+                </details>
+
+            </div>
+
+        </section>
+
     </main>
+
+
+    <!-- PATIČKA -->
+    <footer class="site-footer">
+
+        <div class="container footer-content">
+
+            <a href="index.html" class="brand">
+                <span class="brand-icon">F</span>
+                Framely<span class="brand-dot">.</span>
+            </a>
+
+            <p>
+                Maturitní projekt zaměřený na analýzu
+                herního výkonu počítačových sestav.
+            </p>
+
+            <span class="copyright">
+                © <span id="current-year"></span> Framely
+            </span>
+
+        </div>
+
+    </footer>
 
 </body>
 </html>

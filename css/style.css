@@ -961,3 +961,204 @@ a {
         transition: none;
     }
 }
+
+/* =========================================
+   10. HARDWARE PRŮVODCE
+========================================= */
+
+/* Úvodní sekce */
+
+.hardware-hero {
+    padding: 85px 0 45px;
+
+    background: radial-gradient(
+        ellipse at 70% 30%,
+        rgba(67, 136, 255, 0.12),
+        transparent 60%
+    );
+}
+
+.hardware-hero h1 {
+    font-size: clamp(36px, 5vw, 56px);
+    line-height: 1.15;
+    letter-spacing: -2px;
+}
+
+.hardware-hero h1 span {
+    color: var(--primary);
+}
+
+
+/* Rozložení karet */
+
+.hardware-section {
+    padding: 0 0 90px;
+}
+
+.hardware-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+    gap: 22px;
+}
+
+
+/* Jednotlivé karty */
+
+.hardware-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+
+    transition:
+        border-color 0.25s,
+        background-color 0.25s,
+        transform 0.25s;
+}
+
+.hardware-card:hover {
+    border-color: var(--primary);
+    transform: translateY(-3px);
+}
+
+.hardware-card[open] {
+    border-color: var(--primary);
+}
+
+.hardware-card summary {
+    display: block;
+    padding: 25px;
+
+    list-style: none;
+    cursor: pointer;
+}
+
+.hardware-card summary::-webkit-details-marker {
+    display: none;
+}
+
+
+/* Ikony komponent */
+
+.hardware-icon {
+    display: grid;
+    place-items: center;
+
+    width: 52px;
+    height: 52px;
+
+    background: var(--surface-light);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+
+    color: var(--primary-light);
+    font-size: 13px;
+    font-weight: 800;
+
+    margin-bottom: 18px;
+}
+
+
+/* Text karty */
+
+.hardware-label {
+    display: block;
+
+    color: var(--primary-light);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+}
+
+.hardware-card h2 {
+    margin-top: 6px;
+    font-size: 22px;
+}
+
+.hardware-card p {
+    margin-top: 8px;
+    color: var(--text-muted);
+    font-size: 14px;
+}
+
+
+/* Rozkliknutí návodu */
+
+.hardware-link {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    margin-top: 20px;
+
+    color: var(--primary-light);
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.hardware-link::after {
+    content: "+";
+    font-size: 18px;
+}
+
+.hardware-card[open] .hardware-link::after {
+    content: "−";
+}
+
+
+/* Obsah rozbaleného návodu */
+
+.hardware-guide {
+    padding: 20px 25px 25px;
+
+    border-top: 1px solid var(--border);
+
+    background: rgba(67, 136, 255, 0.035);
+    border-radius: 0 0 14px 14px;
+}
+
+.hardware-guide h3 {
+    font-size: 16px;
+    margin-bottom: 12px;
+}
+
+.hardware-guide ol {
+    padding-left: 20px;
+
+    color: var(--text-muted);
+    font-size: 14px;
+}
+
+.hardware-guide li {
+    padding-left: 5px;
+    margin-bottom: 9px;
+}
+
+.hardware-guide li::marker {
+    color: var(--primary-light);
+    font-weight: 700;
+}
+
+
+/* Mobilní zařízení */
+
+@media (max-width: 700px) {
+
+    .hardware-grid {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+
+    .hardware-hero {
+        padding: 55px 0 30px;
+    }
+
+    .hardware-card summary {
+        padding: 20px;
+    }
+
+    .hardware-section {
+        padding-bottom: 60px;
+    }
+
+}
