@@ -1,0 +1,363 @@
+/* =========================================
+   1. ÚVOD KALKULAČKY
+========================================= */
+
+.calculator-hero {
+    padding: 85px 0 45px;
+
+    background: radial-gradient(
+        ellipse at 70% 30%,
+        rgba(67, 136, 255, 0.12),
+        transparent 60%
+    );
+}
+
+.calculator-hero h1 {
+    font-size: clamp(36px, 5vw, 56px);
+    line-height: 1.15;
+    letter-spacing: -2px;
+}
+
+.calculator-hero h1 span {
+    display: block;
+    color: var(--primary);
+}
+
+
+/* =========================================
+   2. HLAVNÍ ROZLOŽENÍ
+========================================= */
+
+.calculator-section {
+    padding: 0 0 90px;
+}
+
+.calculator-grid {
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    align-items: start;
+    gap: 25px;
+}
+
+
+/* =========================================
+   3. PANELY KALKULAČKY
+========================================= */
+
+.calculator-panel {
+    padding: 28px;
+
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+
+    min-width: 0;
+}
+
+.calculator-panel h2 {
+    font-size: 22px;
+}
+
+
+/* =========================================
+   4. MOBILNÍ ZAŘÍZENÍ
+========================================= */
+
+@media (max-width: 850px) {
+
+    .calculator-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .calculator-hero {
+        padding: 55px 0 30px;
+    }
+
+    .calculator-panel {
+        padding: 22px;
+    }
+
+}
+
+/* =========================================
+   4. FORMULÁŘ KALKULAČKY
+========================================= */
+
+.calculator-label {
+    display: block;
+
+    color: var(--primary-light);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+
+    margin-bottom: 5px;
+}
+
+#calculator-form {
+    margin-top: 24px;
+}
+
+.calculator-field {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+
+    margin-top: 18px;
+}
+
+.calculator-field label {
+    color: var(--text-muted);
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.calculator-field input,
+.calculator-field select {
+    width: 100%;
+    min-width: 0;
+    height: 45px;
+
+    padding: 10px 13px;
+
+    color: var(--text);
+    background: #0e1728;
+
+    border: 1px solid var(--border);
+    border-radius: 8px;
+
+    font-family: inherit;
+    font-size: 13px;
+    color-scheme: dark;
+
+    outline: none;
+
+    transition: border-color 0.2s;
+}
+
+.calculator-field input::placeholder {
+    color: #64748b;
+}
+
+.calculator-field input:focus,
+.calculator-field select:focus {
+    border-color: var(--primary);
+}
+
+.calculator-field input:hover,
+.calculator-field select:hover {
+    border-color: var(--primary-light);
+}
+
+
+/* Dvě políčka vedle sebe */
+
+.calculator-field-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 15px;
+}
+
+
+/* Oddělovací čára */
+
+.calculator-divider {
+    height: 1px;
+    background: var(--border);
+
+    margin: 28px 0;
+}
+
+
+/* Tlačítko výpočtu */
+
+.calculator-submit {
+    width: 100%;
+
+    margin-top: 28px;
+
+    border: none;
+    cursor: pointer;
+}
+
+
+/* =========================================
+   5. VÝSLEDKY ANALÝZY
+========================================= */
+
+.calculator-results {
+    position: sticky;
+    top: 105px;
+}
+
+.calculator-result-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+
+    margin-top: 25px;
+}
+
+.calculator-result {
+    padding: 18px 12px;
+
+    background: var(--surface-light);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+}
+
+.calculator-result span {
+    display: block;
+
+    color: var(--text-muted);
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.calculator-result strong {
+    display: block;
+
+    margin: 8px 0;
+
+    color: var(--primary-light);
+    font-size: 38px;
+    line-height: 1.2;
+}
+
+.calculator-result p {
+    color: var(--text-muted);
+    font-size: 11px;
+}
+
+
+/* Informační panel */
+
+.calculator-info {
+    margin-top: 22px;
+    padding: 16px;
+
+    background: rgba(67, 136, 255, 0.08);
+    border: 1px solid rgba(67, 136, 255, 0.2);
+    border-radius: 10px;
+}
+
+.calculator-info p {
+    color: var(--text-muted);
+    font-size: 13px;
+}
+
+
+/* =========================================
+   6. MOBILNÍ ZAŘÍZENÍ
+========================================= */
+
+@media (max-width: 850px) {
+
+    .calculator-results {
+        position: static;
+    }
+
+}
+
+@media (max-width: 480px) {
+
+    .calculator-field-grid {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+
+    .calculator-result strong {
+        font-size: 30px;
+    }
+
+}
+
+/* =========================================
+   7. VYHLEDÁVACÍ SEZNAM – AUTOCOMPLETE
+========================================= */
+
+.calculator-field {
+    position: relative;
+}
+
+.autocomplete-list {
+    position: absolute;
+
+    top: calc(100% + 6px);
+    left: 0;
+    right: 0;
+
+    z-index: 20;
+
+    max-height: 260px;
+    overflow-y: auto;
+
+    padding: 5px;
+
+    background: #0e1728;
+
+    border: 1px solid var(--border);
+    border-radius: 9px;
+
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
+
+    animation: autocompleteFade 0.15s ease-out;
+
+    scrollbar-width: thin;
+    scrollbar-color: #3b506f #0e1728;
+}
+
+.autocomplete-list[hidden] {
+    display: none;
+}
+
+.autocomplete-option {
+    display: block;
+
+    width: 100%;
+    padding: 11px 13px;
+
+    color: var(--text);
+    background: transparent;
+
+    border: none;
+    border-radius: 5px;
+
+    font-family: inherit;
+    font-size: 13px;
+    text-align: left;
+
+    cursor: pointer;
+
+    transition: background 0.15s;
+}
+
+.autocomplete-option:hover,
+.autocomplete-option.active {
+    background: rgba(67, 136, 255, 0.15);
+    color: var(--primary-light);
+}
+
+.autocomplete-empty {
+    padding: 12px;
+
+    color: var(--text-muted);
+    font-size: 12px;
+}
+
+@keyframes autocompleteFade {
+    from {
+        opacity: 0;
+        transform: translateY(-4px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .autocomplete-list {
+        animation: none;
+    }
+}

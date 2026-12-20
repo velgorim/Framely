@@ -84,6 +84,7 @@ let lastFocusedElement = null;
 
 // Otevření okna
 function openSurveyModal() {
+
     if (!surveyModal) return;
 
     lastFocusedElement = document.activeElement;
@@ -93,8 +94,27 @@ function openSurveyModal() {
 
     document.body.style.overflow = "hidden";
 
+    // Načtení formuláře až po zobrazení okna
+    const iframe = surveyModal.querySelector("iframe[data-src]");
+
+    requestAnimationFrame(function () {
+
+        if (
+            iframe &&
+            surveyModal.classList.contains("active") &&
+            !iframe.hasAttribute("src")
+        ) {
+
+            iframe.src = iframe.dataset.src;
+
+        }
+
+    });
+
     closeModalButton?.focus();
+
 }
+
 
 // Zavření okna
 function closeSurveyModal() {
