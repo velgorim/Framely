@@ -1,0 +1,6 @@
+přidat:
+    Ukázka reálné sestavy
+    - Konkrétní procesor a grafická karta.
+    - Rozlišení a nastavení grafiky.
+    - Naměřené FPS a 1% LOW.
+    - Název hry, ve které byl výkon testován.

@@ -259,7 +259,7 @@ a {
 ========================================= */
 
 .performance-card {
-    padding: 28px;
+    padding: 28px 28px 14px;
 
     background: linear-gradient(
         145deg,
@@ -300,7 +300,7 @@ a {
 
 .card-divider {
     height: 1px;
-    margin: 23px 0;
+    margin: 10px 0;
 
     background: var(--border);
 }
@@ -325,8 +325,7 @@ a {
 }
 
 .card-highlight {
-    margin-top: 25px;
-    padding: 17px;
+    padding: 9px 17px 17px;
 
     background: rgba(67, 136, 255, 0.08);
     border: 1px solid rgba(67, 136, 255, 0.2);
@@ -334,7 +333,7 @@ a {
 }
 
 .card-highlight p {
-    margin-top: 7px;
+    margin-top: 3px;
     font-size: 14px;
 }
 
@@ -750,4 +749,81 @@ a {
         align-items: flex-start;
         gap: 8px;
     }
+}
+
+/* =================================
+   PŘEPÍNÁNÍ KARET FRAMELY
+================================= */
+
+.performance-slide {
+    display: none;
+}
+
+.performance-slide.active {
+    display: block;
+}
+
+/* Ovládací tečky */
+
+.performance-controls {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 9px;
+    margin-top: 22px;
+}
+
+.performance-dot {
+    width: 8px;
+    height: 8px;
+    padding: 0;
+    border: none;
+    border-radius: 50%;
+    background: var(--primary-light);
+    opacity: 0.35;
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+.performance-dot.active {
+    width: 24px;
+    border-radius: 10px;
+    opacity: 1;
+}
+
+.performance-dot:hover {
+    opacity: 1;
+}
+
+/* Stejná výška všech karet Framely */
+
+.performance-card {
+    display: flex;
+    flex-direction: column;
+}
+
+.performance-slide {
+    display: none;
+    min-height: 410px;
+}
+
+.performance-slide.active {
+    display: flex;
+    flex-direction: column;
+}
+
+/* První karta – původní poloha */
+.performance-slide:first-child .card-highlight {
+    margin-top: auto;
+}
+
+/* Druhá a třetí karta – posunutí rámečku výše */
+.performance-slide:nth-of-type(2) .card-highlight,
+.performance-slide:nth-of-type(3) .card-highlight {
+    margin-top: 10px;
+}
+
+.performance-controls {
+    margin-top: 10px;
+    min-height: 8px;
 }

@@ -107,63 +107,165 @@
 
 
                 <!-- UKÁZKOVÝ PANEL -->
-                 
-                <div class="performance-card">
-                    
 
-                    <div class="card-header">
+                <div class="performance-card" id="performance-card">
 
-                        <div>
-                            <span class="card-label">SYSTÉM FRAMELY</span>
-                            <h2>Přehled výkonu sestavy</h2>
+                    <!-- PRVNÍ KARTA -->
+                    <div class="performance-slide active">
+
+                        <div class="card-header">
+                            <div>
+                                <span class="card-label">SYSTÉM FRAMELY</span>
+                                <h2>Přehled výkonu sestavy</h2>
+                            </div>
+                            <span class="card-indicator">01 / 03</span>
                         </div>
 
-                        <span class="card-indicator">01 / 03</span>
+                        <div class="card-divider"></div>
 
-                    </div>
-
-
-                    <div class="card-divider"></div>
-
-
-                    <div class="spec-row">
-                        <span>PROCESOR</span>
-                        <strong>CPU</strong>
-                    </div>
-
-                    <div class="spec-row">
-                        <span>Grafická CARta</span>
-                        <strong>GPU</strong>
-                    </div>
-
-                    <div class="spec-row">
-                        <span>OPERAČNÍ PAMĚŤ</span>
-                        <strong>RAM / VRAM</strong>
-                    </div>
-
-                    <div class="spec-row">
-                        <span>HERNÍ VÝKON</span>
-                        <strong>FPS / 1% LOW</strong>
-                    </div>
-
-
-                    <div class="card-highlight">
-
-                        <span class="highlight-label">
-                            STAV VÝZKUMU
-                        </span>
-
-                        <p>
-                            Sběr dat právě probíhá.
-                        </p>
-
-                        <div class="progress-track">
-                            <div class="progress-fill"></div>
+                        <div class="spec-row">
+                            <span>PROCESOR</span>
+                            <strong>CPU</strong>
                         </div>
 
-                        <span class="progress-caption">
-                            Výzkum založený na datech od komunity
-                        </span>
+                        <div class="spec-row">
+                            <span>GRAFICKÁ KARTA</span>
+                            <strong>GPU</strong>
+                        </div>
+
+                        <div class="spec-row">
+                            <span>OPERAČNÍ PAMĚŤ</span>
+                            <strong>RAM / VRAM</strong>
+                        </div>
+
+                        <div class="spec-row">
+                            <span>HERNÍ VÝKON</span>
+                            <strong>FPS / 1% LOW</strong>
+                        </div>
+
+                        <div class="card-highlight">
+                            <span class="highlight-label">STAV VÝZKUMU</span>
+                            <p>Sběr dat právě probíhá.</p>
+
+                            <div class="progress-track">
+                                <div class="progress-fill"></div>
+                            </div>
+
+                            <span class="progress-caption">
+                                Výzkum založený na datech od komunity
+                            </span>
+                        </div>
+
+                    </div>
+
+
+                    <!-- DRUHÁ KARTA -->
+                    <div class="performance-slide">
+
+                        <div class="card-header">
+                            <div>
+                                <span class="card-label">SYSTÉM FRAMELY</span>
+                                <h2>Analýza herního výkonu</h2>
+                            </div>
+                            <span class="card-indicator">02 / 03</span>
+                        </div>
+
+                        <div class="card-divider"></div>
+
+                        <div class="spec-row">
+                            <span>PRŮMĚRNÁ SNÍMKOVÁ FREKVENCE</span>
+                            <strong>FPS</strong>
+                        </div>
+
+                        <div class="spec-row">
+                            <span>STABILITA VÝKONU</span>
+                            <strong>1% LOW</strong>
+                        </div>
+
+                        <div class="spec-row">
+                            <span>ROZLIŠENÍ</span>
+                            <strong>1080p / 1440p / 4K</strong>
+                        </div>
+
+                        <div class="spec-row">
+                            <span>GRAFICKÉ NASTAVENÍ</span>
+                            <strong>LOW / MEDIUM / HIGH</strong>
+                        </div>
+
+                        <div class="card-highlight">
+                            <span class="highlight-label">CÍL ANALÝZY</span>
+                            <p>Porovnávání herního výkonu sestav.</p>
+
+                            <span class="progress-caption">
+                                Výkon v různých hrách a rozlišeních
+                            </span>
+                        </div>
+
+                    </div>
+
+
+                    <!-- TŘETÍ KARTA -->
+                    <div class="performance-slide">
+
+                        <div class="card-header">
+                            <div>
+                                <span class="card-label">SYSTÉM FRAMELY</span>
+                                <h2>Komunitní výzkum</h2>
+                            </div>
+                            <span class="card-indicator">03 / 03</span>
+                        </div>
+
+                        <div class="card-divider"></div>
+
+                        <div class="spec-row">
+                            <span>HARDWARE</span>
+                            <strong>CPU / GPU</strong>
+                        </div>
+
+                        <div class="spec-row">
+                            <span>HERNÍ DATA</span>
+                            <strong>FPS / 1% LOW</strong>
+                        </div>
+
+                        <div class="spec-row">
+                            <span>TECHNOLOGIE</span>
+                            <strong>DLSS / FSR</strong>
+                        </div>
+
+                        <div class="spec-row">
+                            <span>VÝSLEDKY</span>
+                            <strong>POROVNÁNÍ SESTAV</strong>
+                        </div>
+
+                        <div class="card-highlight">
+                            <span class="highlight-label">ZAPOJ SE DO VÝZKUMU</span>
+                            <p>Pomoz vytvořit databázi skutečného výkonu.</p>
+
+                            <span class="progress-caption">
+                                Data získávaná od hráčské komunity
+                            </span>
+                        </div>
+
+                    </div>
+
+
+                    <!-- OVLÁDÁNÍ KARET -->
+                    <div class="performance-controls" aria-label="Přepínání karet">
+
+                        <button class="performance-dot active"
+                            type="button"
+                            aria-label="Zobrazit kartu 1"
+                            aria-pressed="true"></button>
+
+                        <button class="performance-dot"
+                            type="button"
+                            aria-label="Zobrazit kartu 2"
+                            aria-pressed="false"></button>
+
+                        <button class="performance-dot"
+                            type="button"
+                            aria-label="Zobrazit kartu 3"
+                            aria-pressed="false"></button>
 
                     </div>
 

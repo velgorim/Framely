@@ -140,3 +140,75 @@ document.addEventListener("keydown", function(event) {
         closeSurveyModal();
     }
 });
+
+/* =================================
+   PŘEPÍNÁNÍ KARET FRAMELY
+================================= */
+
+(function () {
+
+    const card = document.querySelector("#performance-card");
+
+    if (!card) return;
+
+    const slides = card.querySelectorAll(".performance-slide");
+    const dots = card.querySelectorAll(".performance-dot");
+
+    let currentSlide = 0;
+    let slideTimer;
+
+    function showSlide(index) {
+
+        slides[currentSlide].classList.remove("active");
+        slides[currentSlide].setAttribute("aria-hidden", "true");
+
+        dots[currentSlide].classList.remove("active");
+        dots[currentSlide].setAttribute("aria-pressed", "false");
+
+        currentSlide = index;
+
+        slides[currentSlide].classList.add("active");
+        slides[currentSlide].setAttribute("aria-hidden", "false");
+
+        dots[currentSlide].classList.add("active");
+        dots[currentSlide].setAttribute("aria-pressed", "true");
+
+    }
+
+    function startAutoSlide() {
+
+        clearInterval(slideTimer);
+
+        slideTimer = setInterval(function () {
+
+            const nextSlide = (currentSlide + 1) % slides.length;
+
+            showSlide(nextSlide);
+
+        }, 3000);
+
+    }
+
+    dots.forEach(function (dot, index) {
+
+        dot.addEventListener("click", function () {
+
+            showSlide(index);
+            startAutoSlide();
+
+        });
+
+    });
+
+    card.addEventListener("mouseenter", function () {
+        clearInterval(slideTimer);
+    });
+
+    card.addEventListener("mouseleave", startAutoSlide);
+
+    // Automatické střídání vypneme při požadavku na omezení animací.
+    if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        startAutoSlide();
+    }
+
+})();
