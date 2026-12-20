@@ -1,1 +1,1 @@
-#Ahoj, tohle je můj web.
+Ahoj, toto je moje stránka.
