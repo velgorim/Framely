@@ -4,3 +4,5 @@ přidat:
     - Rozlišení a nastavení grafiky.
     - Naměřené FPS a 1% LOW.
     - Název hry, ve které byl výkon testován.
+
+! dodělat kolonku kontaktuj mě.
