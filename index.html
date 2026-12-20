@@ -1,0 +1,388 @@
+
+<!DOCTYPE html>
+<html lang="cs">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+        content="Framely – komunitní analýza herního výkonu počítačových sestav.">
+
+    <title>Framely | ANALÝZA HERNÍHO VÝKONU</title>
+
+    <!-- Propojení CSS -->
+    <link rel="stylesheet" href="css/style.css">
+
+    <!-- Propojení JavaScriptu -->
+    <script src="js/script.js" defer></script>
+</head>
+
+<body>
+
+    <!-- HLAVIČKA -->
+    <header class="site-header">
+
+        <div class="container header-content">
+
+            <a href="#home" class="brand">
+                <span class="brand-icon">F</span>
+                Framely<span class="brand-dot">.</span>
+            </a>
+
+            <button class="menu-toggle"
+                type="button"
+                aria-label="Otevřít navigaci"
+                aria-expanded="false"
+                aria-controls="main-navigation">
+
+                <span></span>
+                <span></span>
+                <span></span>
+
+            </button>
+
+            <nav class="site-nav" id="main-navigation">
+
+                <a href="#about">O projektu</a>
+                <a href="#research">Výzkum</a>
+                <a href="#calculator">FPS kalkulačka</a>
+                <a href="#hardware">Hardware</a>
+
+                <a href="#research" class="nav-button js-open-survey">
+                    Zapojit se
+                </a>
+
+            </nav>
+
+        </div>
+
+    </header>
+
+
+    <!-- HLAVNÍ OBSAH -->
+    <main>
+
+        <!-- ÚVODNÍ SEKCE -->
+        <section class="hero" id="home">
+
+            <div class="container hero-content">
+
+                <div class="hero-text">
+
+                    <p class="eyebrow">
+                        <span class="status-dot"></span>
+                        ANALÝZA HERNÍHO VÝKONU
+                    </p>
+
+                    <h1>
+                        Poznej skutečný
+                        <span>výkon své sestavy.</span>
+                    </h1>
+
+                    <p class="hero-description">
+                        Objev skutečný herní výkon počítačových sestav.
+                        Porovnávej hardware, analyzuj FPS a zjisti,
+                        jak jednotlivé komponenty ovlivňují herní zážitek.
+                    </p>
+
+                    <div class="hero-actions">
+
+                        <a href="#research" class="button button-primary js-open-survey">
+                            Zapojit se do výzkumu
+                        </a>
+
+                        <a href="#about" class="button button-secondary">
+                            Poznat projekt
+                        </a>
+
+                    </div>
+
+                    <p class="hero-caption">
+                        Skutečný hardware. Skutečná data. Lepší přehled.
+                    </p>
+
+                </div>
+
+
+                <!-- UKÁZKOVÝ PANEL -->
+                 
+                <div class="performance-card">
+                    
+
+                    <div class="card-header">
+
+                        <div>
+                            <span class="card-label">SYSTÉM FRAMELY</span>
+                            <h2>Přehled výkonu sestavy</h2>
+                        </div>
+
+                        <span class="card-indicator">01 / 03</span>
+
+                    </div>
+
+
+                    <div class="card-divider"></div>
+
+
+                    <div class="spec-row">
+                        <span>PROCESOR</span>
+                        <strong>CPU</strong>
+                    </div>
+
+                    <div class="spec-row">
+                        <span>Grafická CARta</span>
+                        <strong>GPU</strong>
+                    </div>
+
+                    <div class="spec-row">
+                        <span>OPERAČNÍ PAMĚŤ</span>
+                        <strong>RAM / VRAM</strong>
+                    </div>
+
+                    <div class="spec-row">
+                        <span>HERNÍ VÝKON</span>
+                        <strong>FPS / 1% LOW</strong>
+                    </div>
+
+
+                    <div class="card-highlight">
+
+                        <span class="highlight-label">
+                            STAV VÝZKUMU
+                        </span>
+
+                        <p>
+                            Sběr dat právě probíhá.
+                        </p>
+
+                        <div class="progress-track">
+                            <div class="progress-fill"></div>
+                        </div>
+
+                        <span class="progress-caption">
+                            Výzkum založený na datech od komunity
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- O PROJEKTU -->
+        <section class="about section" id="about">
+
+            <div class="container">
+
+                <p class="eyebrow">O PROJEKTU FRAMELY</p>
+
+                <h2 class="section-title">
+                    Výkon není jen o grafické kartě.
+                </h2>
+
+                <p class="section-description">
+                    Herní výkon počítače ovlivňuje celá řada
+                    faktorů. Framely se zaměřuje na jejich
+                    vzájemné vztahy a na porovnávání skutečných
+                    výsledků herních sestav.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- HLAVNÍ FUNKCE -->
+        <section class="features section" id="features">
+
+            <div class="container">
+
+                <div class="section-heading">
+
+                    <p class="eyebrow">PROZKOUMEJ FRAMELY</p>
+
+                    <h2 class="section-title">
+                        Co můžeš na Framely objevit?
+                    </h2>
+
+                    <p class="section-description">
+                        Tři hlavní části projektu zaměřené
+                        na sběr, zpracování a interpretaci dat.
+                    </p>
+
+                </div>
+
+
+                <div class="feature-grid">
+
+
+                    <!-- VÝZKUM -->
+                    <article class="feature-card" id="research">
+
+                        <div class="feature-icon">📊</div>
+
+                        <span class="feature-number">01 / VÝZKUM</span>
+
+                        <h3>Komunitní výzkum</h3>
+
+                        <p>
+                            Sdílej parametry své počítačové sestavy
+                            a naměřené herní výsledky. Pomoz vytvořit
+                            databázi skutečného výkonu.
+                        </p>
+
+                        <a href="#research" class="feature-link js-open-survey">
+                            Více o výzkumu →
+                        </a>
+
+                    </article>
+
+
+                    <!-- KALKULAČKA -->
+                    <article class="feature-card" id="calculator">
+
+                        <div class="feature-icon">⌗</div>
+
+                        <span class="feature-number">02 / KALKULAČKA</span>
+
+                        <h3>FPS kalkulačka</h3>
+
+                        <p>
+                            Zadej parametry svého počítače a zjisti
+                            orientační odhad herního výkonu
+                            podle dostupných naměřených dat.
+                        </p>
+
+                        <a href="#calculator" class="feature-link">
+                            Připravujeme →
+                        </a>
+
+                    </article>
+
+
+                    <!-- HARDWARE -->
+                    <article class="feature-card" id="hardware">
+
+                        <div class="feature-icon">🖥️</div>
+
+                        <span class="feature-number">03 / HARDWARE</span>
+
+                        <h3>Hardware průvodce</h3>
+
+                        <p>
+                            Poznej komponenty svého počítače.
+                            Nauč se zjistit informace o CPU,
+                            GPU, RAM a dalších součástech.
+                        </p>
+
+                        <a href="#hardware" class="feature-link">
+                            Připravujeme →
+                        </a>
+
+                    </article>
+
+
+                </div>
+
+            </div>
+
+        </section>
+
+<!-- MODÁLNÍ OKNO DOTAZNÍKU -->
+<div class="modal-overlay" id="survey-modal" aria-hidden="true">
+
+    <div class="modal-window"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="modal-title">
+
+        <!-- HLAVIČKA OKNA -->
+        <div class="modal-header">
+
+            <div>
+                <span class="modal-eyebrow">VÝZKUM FRAMELY</span>
+                <h2 id="modal-title">Komunitní výzkum</h2>
+                <p>Zapoj se do analýzy herního výkonu.</p>
+            </div>
+
+            <button class="modal-close"
+                id="close-modal"
+                type="button"
+                aria-label="Zavřít okno">
+                &times;
+            </button>
+
+        </div>
+
+
+        <!-- OBSAH OKNA -->
+        <div class="modal-body">
+
+            <iframe
+            width="640px"
+            height="480px"
+            src="https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=DQSIkWdsW0yxEjajBLZtrQAAAAAAAAAAAAN__i9c795UOFpDNkRSS0pIVkZIRUFQNE5VTUc0QktSNy4u&embed=true"
+            frameborder="0"
+            marginwidth="0"
+            marginheight="0"
+            style="border: none; max-width:100%; 
+            max-height:100vh" 
+            allowfullscreen webkitallowfullscreen mozallowfullscreen msallowfullscreen>
+            </iframe>
+
+        </div>
+
+
+        <!-- PATIČKA OKNA -->
+                 <div class="modal-footer">
+
+            <span>Dotazník je provozován prostřednictvím Microsoft Forms.</span>
+
+            <a
+                href="https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=DQSIkWdsW0yxEjajBLZtrQAAAAAAAAAAAAN__i9c795UOFpDNkRSS0pIVkZIRUFQNE5VTUc0QktSNy4u"
+                target="_blank"
+                rel="noopener noreferrer">
+
+                Otevřít samostatně ↗
+
+            </a>
+
+        </div>
+
+    </div>
+</div>
+
+
+    </main>
+
+
+    <!-- PATIČKA -->
+    <footer class="site-footer">
+
+        <div class="container footer-content">
+
+            <a href="#home" class="brand">
+                <span class="brand-icon">F</span>
+                Framely<span class="brand-dot">.</span>
+            </a>
+
+            <p>
+                Maturitní projekt zaměřený na analýzu
+                herního výkonu počítačových sestav.
+            </p>
+
+            <span class="copyright">
+                © <span id="current-year"></span> Framely
+            </span>
+
+        </div>
+
+    </footer>
+
+
+</body>
+</html>

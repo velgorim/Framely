@@ -1,0 +1,142 @@
+
+// =====================================
+// 1. MOBILNÍ NAVIGACE
+// =====================================
+
+// Najdeme tlačítko navigace v HTML.
+const menuButton = document.querySelector(".menu-toggle");
+
+// Najdeme samotné navigační menu.
+const navigation = document.querySelector(".site-nav");
+
+
+// Ověříme, že oba prvky existují.
+if (menuButton && navigation) {
+
+    // Reakce na kliknutí na tlačítko.
+    menuButton.addEventListener("click", function () {
+
+        // Zjistíme, jestli je menu otevřené.
+        const isOpen = navigation.classList.contains("is-open");
+
+        // Přepneme viditelnost menu.
+        navigation.classList.toggle("is-open");
+
+        // Aktualizujeme informaci pro přístupnost.
+        menuButton.setAttribute(
+            "aria-expanded",
+            String(!isOpen)
+        );
+
+        menuButton.setAttribute(
+            "aria-label",
+            isOpen ? "Otevřít navigaci" : "Zavřít navigaci"
+        );
+
+    });
+
+
+    // Po kliknutí na odkaz menu zavřeme.
+    navigation.querySelectorAll("a").forEach(function (link) {
+
+        link.addEventListener("click", function () {
+
+            navigation.classList.remove("is-open");
+
+            menuButton.setAttribute("aria-expanded", "false");
+
+            menuButton.setAttribute(
+                "aria-label",
+                "Otevřít navigaci"
+            );
+
+        });
+
+    });
+
+}
+
+
+// =====================================
+// 2. AKTUÁLNÍ ROK V PATIČCE
+// =====================================
+
+const yearElement = document.querySelector("#current-year");
+
+if (yearElement) {
+
+    const currentYear = new Date().getFullYear();
+
+    yearElement.textContent = currentYear;
+
+}
+
+// =====================================
+// 3. MODÁLNÍ OKNO DOTAZNÍKU
+// =====================================
+
+const surveyModal = document.querySelector("#survey-modal");
+const closeModalButton = document.querySelector("#close-modal");
+
+const surveyButtons = document.querySelectorAll(".js-open-survey");
+
+let lastFocusedElement = null;
+
+// Otevření okna
+function openSurveyModal() {
+    if (!surveyModal) return;
+
+    lastFocusedElement = document.activeElement;
+
+    surveyModal.classList.add("active");
+    surveyModal.setAttribute("aria-hidden", "false");
+
+    document.body.style.overflow = "hidden";
+
+    closeModalButton?.focus();
+}
+
+// Zavření okna
+function closeSurveyModal() {
+    if (!surveyModal) return;
+
+    surveyModal.classList.remove("active");
+    surveyModal.setAttribute("aria-hidden", "true");
+
+    document.body.style.overflow = "";
+
+    // Vrátíme kurzor na původní odkaz
+    lastFocusedElement?.focus();
+}
+
+// Otevření po kliknutí na označený odkaz
+surveyButtons.forEach(function(button) {
+    button.addEventListener("click", function(event) {
+        event.preventDefault();
+
+        openSurveyModal();
+    });
+});
+
+// Zavření křížkem
+closeModalButton?.addEventListener(
+    "click",
+    closeSurveyModal
+);
+
+// Zavření kliknutím mimo okno
+surveyModal?.addEventListener("click", function(event) {
+    if (event.target === surveyModal) {
+        closeSurveyModal();
+    }
+});
+
+// Zavření klávesou Escape
+document.addEventListener("keydown", function(event) {
+    if (
+        event.key === "Escape" &&
+        surveyModal?.classList.contains("active")
+    ) {
+        closeSurveyModal();
+    }
+});
