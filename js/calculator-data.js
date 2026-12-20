@@ -87,6 +87,7 @@ const calculatorData = {
         "NVIDIA GeForce GTX 1660 SUPER",
         "NVIDIA GeForce RTX 2060",
         "NVIDIA GeForce RTX 2070",
+        "NVIDIA GeForce RTX 3050",
         "NVIDIA GeForce RTX 3060",
         "NVIDIA GeForce RTX 3060 Ti",
         "NVIDIA GeForce RTX 3070",
@@ -98,6 +99,7 @@ const calculatorData = {
         "NVIDIA GeForce RTX 4070 SUPER",
         "NVIDIA GeForce RTX 4080",
         "NVIDIA GeForce RTX 4090",
+        "NVIDIA GeForce RTX 5050",
         "NVIDIA GeForce RTX 5060",
         "NVIDIA GeForce RTX 5070",
         "NVIDIA GeForce RTX 5080",
@@ -105,7 +107,9 @@ const calculatorData = {
 
         // AMD
         "AMD Radeon RX 580",
+        "AMD Radeon RX 5000",
         "AMD Radeon RX 5700 XT",
+        "AMD Radeon RX 6600",
         "AMD Radeon RX 6600",
         "AMD Radeon RX 6650 XT",
         "AMD Radeon RX 6700 XT",
@@ -114,6 +118,9 @@ const calculatorData = {
         "AMD Radeon RX 7700 XT",
         "AMD Radeon RX 7800 XT",
         "AMD Radeon RX 7900 XTX",
+        "AMD Radeon RX 9050",
+        "AMD Radeon RX 9060",
+        "AMD Radeon RX 9060 XT",
         "AMD Radeon RX 9070",
         "AMD Radeon RX 9070 XT",
 
