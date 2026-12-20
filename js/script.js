@@ -153,9 +153,11 @@ document.addEventListener("keydown", function(event) {
 
     const slides = card.querySelectorAll(".performance-slide");
     const dots = card.querySelectorAll(".performance-dot");
+    const pauseButton = card.querySelector(".performance-pause");
 
     let currentSlide = 0;
     let slideTimer;
+    let isTimerPaused = false;
 
     function showSlide(index) {
 
@@ -179,13 +181,20 @@ document.addEventListener("keydown", function(event) {
 
         clearInterval(slideTimer);
 
+        if (
+            isTimerPaused ||
+            window.matchMedia("(prefers-reduced-motion: reduce)").matches
+        ) {
+            return;
+        }
+
         slideTimer = setInterval(function () {
 
             const nextSlide = (currentSlide + 1) % slides.length;
 
             showSlide(nextSlide);
 
-        }, 3000);
+        }, 4000);
 
     }
 
@@ -199,6 +208,40 @@ document.addEventListener("keydown", function(event) {
         });
 
     });
+
+    // Tlačítko pozastavení a obnovení timeru
+
+    if (pauseButton) {
+
+        pauseButton.addEventListener("click", function () {
+
+            isTimerPaused = !isTimerPaused;
+
+            pauseButton.textContent = isTimerPaused ? "▶" : "⏸";
+
+            pauseButton.setAttribute(
+                "aria-pressed",
+                String(isTimerPaused)
+            );
+
+            pauseButton.setAttribute(
+                "aria-label",
+                isTimerPaused ? "Pokračovat" : "Pozastavit"
+            );
+
+            pauseButton.title = isTimerPaused
+                ? "Pokračovat"
+                : "Pozastavit";
+
+            if (isTimerPaused) {
+                clearInterval(slideTimer);
+            } else {
+                startAutoSlide();
+            }
+
+        });
+
+    }
 
     card.addEventListener("mouseenter", function () {
         clearInterval(slideTimer);
