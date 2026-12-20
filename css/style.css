@@ -433,7 +433,26 @@ a {
     background: var(--surface-light);
     border-radius: 10px;
 
-    font-size: 25px;
+    color: var(--primary-light);
+    transition: 0.25s ease;
+}
+
+.feature-icon svg {
+    width: 26px;
+    height: 26px;
+
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+/* Zvýraznění ikony při najetí na kartu */
+
+.feature-card:hover .feature-icon {
+    color: var(--primary);
+    background: rgba(67, 136, 255, 0.15);
 }
 
 .feature-number {
