@@ -194,7 +194,7 @@ document.addEventListener("keydown", function(event) {
 
             showSlide(nextSlide);
 
-        }, 4000);
+        }, 3000);
 
     }
 
@@ -217,7 +217,6 @@ document.addEventListener("keydown", function(event) {
 
             isTimerPaused = !isTimerPaused;
 
-            pauseButton.textContent = isTimerPaused ? "▶" : "⏸";
 
             pauseButton.setAttribute(
                 "aria-pressed",
